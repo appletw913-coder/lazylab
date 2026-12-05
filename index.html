@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 偷懶研究所</title>
+<meta name="description" content="上班的痛，交給 AI。打卡、會議記錄、LINE 客服、庫存、履歷、到期提醒，躺平雞幫你做一套。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 厭世但可靠的研究所公告欄，好笑、直白、講痛點
+   IDEA: 研究所走廊的佈告欄＋躺平雞的研究報告
+   PICTURE: 3D 黏土躺平雞，大圖佔首屏
+   COLOUR/TYPE: 研究所黃 #FFD84D 主色、墨 #2B2B3A、警示紅 #FF5A4E；Noto Sans TC 900/500
+   LAYOUT: 首屏標題＋大雞；痛點卡片牆；表單單欄 */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8E1,#1B1B24);--paper:light-dark(#FFFFFF,#262632);--ink:light-dark(#2B2B3A,#F4F1E8);--mute:light-dark(#6B6A78,#B4B1C2);--yel:#FFD84D;--red:#FF5A4E;--sky:light-dark(#CFE6FB,#22344A);--line:light-dark(#2B2B3A,#4A4A5A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.4vw,44px)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:3px solid var(--line);background:var(--yel);color:#2B2B3A;font:900 17px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}.btn.ghost{background:var(--paper);color:var(--ink)}.btn.red{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+input,select,textarea{width:100%;font:16px "Noto Sans TC",sans-serif;padding:12px 14px;border:2.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);min-height:48px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--yel);border-bottom:3px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:#2B2B3A;text-decoration:none;flex:none}
+.logo img{width:40px;height:40px;border-radius:50%;border:2.5px solid #2B2B3A;object-fit:cover;background:#fff}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:#2B2B3A;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}
+.nav a:hover{background:rgba(255,255,255,.5)}
+@media(max-width:720px){.nav{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><img data-img="avatar" alt="">AI 偷懶研究所</a>
+  <nav class="nav"><a href="#systems">偷懶系統</a><a href="#free">免費提示詞</a><a href="#member">會員區</a><a href="#course">課程</a><a href="#consult">找我們做</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--sky);border-bottom:3px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,6vw,64px)}
+.hero h1 span{background:var(--yel);padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:#2B2B3A}
+.hero p{font-size:18px;margin:18px 0 24px;max-width:30em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.pic{position:relative;aspect-ratio:4/5;border:3px solid var(--line);border-radius:28px;overflow:hidden;background:#BFDDF7;box-shadow:10px 10px 0 var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sticker{position:absolute;left:14px;bottom:14px;background:var(--paper);color:var(--ink);border:2.5px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:900;font-size:15px;max-width:80%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.pic{aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}}
+</style>
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>上班的痛，<br><span>交給 AI。</span><br>你負責躺平。</h1>
+    <p>對打卡紙對到半夜、會議記錄沒人寫、客人半夜一直敲 LINE……這些重複的鳥事，我們用 AI 幫你做成系統。不用寫程式，也不用每月付一大筆軟體費。</p>
+    <div class="acts"><a class="btn" href="#systems">看有哪些系統</a><a class="btn ghost" href="#free">先拿免費提示詞</a></div>
+  </div>
+  <div class="pic"><img data-img="hero" alt="躺平雞躺在地毯上用手機叫 AI 做事"><div class="sticker">躺平雞：「能躺著完成的事，為什麼要坐著？」</div></div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px;margin-top:28px}
+.sys{background:var(--paper);border:3px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:90px}
+.sys.hl{box-shadow:0 0 0 6px var(--red)}
+.sys .ph{aspect-ratio:16/10;background:#BFDDF7;border-bottom:3px solid var(--line)}.sys .ph img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.sys .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sys h3{font-size:24px}
+.pain{list-style:none;margin:0;padding:12px 14px;border-radius:14px;background:light-dark(#FFF0EE,#3A2626)}
+.pain li{position:relative;padding-left:22px;font-weight:500}.pain li::before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:900}
+.fix{list-style:none;margin:0;padding:0}.fix li{position:relative;padding-left:22px}.fix li::before{content:"✓";position:absolute;left:0;color:#1F9D6B;font-weight:900}
+.sys .btn{margin-top:auto;align-self:flex-start}
+.kw{font-size:13px;color:var(--mute)}
+</style>
+<section class="band" id="systems"><div class="wrap">
+  <h2>上班族最痛的 6 件事，各有一套解法</h2>
+  <p class="note">每套都可以依你公司的流程調整。從 IG 點進來的，你留言的那套會被框起來。</p>
+  <div class="grid" id="sysGrid"></div>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.card{background:var(--paper);border:3px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.ok{display:none;margin-top:14px;padding:14px;border-radius:14px;background:light-dark(#E7F8EF,#1E3A2E);font-weight:700}
+.err{color:var(--red);font-weight:700;min-height:1.4em;margin-top:8px}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band" id="free" style="background:var(--yel);color:#2B2B3A;border-block:3px solid var(--line)"><div class="wrap split">
+  <div>
+    <h2>免費拿躺平雞的提示詞</h2>
+    <p style="font-size:18px">留下 Email，挑一套你最想要的系統，我們把做這套系統用的完整提示詞寄給你。照著丟給 AI，就能自己做出第一版。</p>
+    <p class="note" style="color:#4a4636">一封信、一份提示詞，不會一直寄廣告給你。</p>
+  </div>
+  <form class="card" id="leadForm" novalidate>
+    <label for="lName">怎麼稱呼你</label><input id="lName" autocomplete="name" required>
+    <label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email" required>
+    <label for="lIg">IG 帳號（選填）</label><input id="lIg" placeholder="@your.ig">
+    <label for="lKey">想要哪一套</label><select id="lKey"></select>
+    <div class="err" id="lErr"></div>
+    <button class="btn" type="submit" style="width:100%">寄給我</button>
+    <div class="ok" id="lOk">收到了！提示詞已寄到你的信箱，沒看到記得找一下垃圾郵件。</div>
+  </form>
+</div></section>
+
+<style>
+.plan{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:16px 0}
+.plan b{font-size:clamp(30px,4vw,40px);font-weight:900}
+.prev{display:grid;gap:10px;margin-top:16px}
+.prev div{padding:12px 14px;border:2px dashed var(--line);border-radius:14px}
+.prev small{display:inline-block;background:var(--sky);border-radius:6px;padding:0 8px;font-weight:700;margin-right:6px}
+.lib{display:grid;gap:14px}
+.item{border:2.5px solid var(--line);border-radius:16px;padding:16px;background:var(--paper)}
+.item h3{font-size:19px;margin-bottom:6px}.item pre{white-space:pre-wrap;font:15px/1.6 "Noto Sans TC",sans-serif;margin:10px 0 0;background:var(--bg);padding:12px;border-radius:10px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<section class="band" id="member"><div class="wrap">
+  <div id="memberOut" class="split">
+    <div>
+      <h2>偷懶會員區</h2>
+      <p style="font-size:18px">每週更新：完整提示詞、系統範本、實作教學和試算表樣板，照著做就能把系統搬回你公司。</p>
+      <div class="plan"><b id="planPrice"></b><span id="planName" class="note"></span></div>
+      <a class="btn red" id="payBtn" href="#consult">我要開通</a>
+      <div class="prev" id="preview"></div>
+    </div>
+    <form class="card" id="loginForm" novalidate>
+      <h3 style="font-size:22px">會員登入</h3>
+      <label for="mEmail">Email</label><input id="mEmail" type="email" autocomplete="username" required>
+      <label for="mPw">密碼</label><input id="mPw" type="password" autocomplete="current-password" required>
+      <div class="err" id="mErr"></div>
+      <button class="btn" type="submit" style="width:100%">登入</button>
+      <p class="note">開通後密碼會寄到你的信箱。忘記密碼請回信給我們重設。</p>
+    </form>
+  </div>
+  <div id="memberIn" hidden>
+    <div class="tools"><h2 style="margin-right:auto" id="hello">歡迎回來</h2><button class="chip" id="logout" type="button">登出</button></div>
+    <div class="tools"><input id="q" placeholder="搜尋標題或內容" style="max-width:320px"><div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+    <div class="lib" id="lib"></div>
+  </div>
+</div></section>
+
+<style>
+.prod{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.prod div{background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:16px}
+.prod b{display:block;font-size:19px}.prod .price{white-space:nowrap;font-weight:900;color:var(--red)}
+.course{display:grid;gap:14px;margin-top:20px}
+.course .c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:16px}
+.course .c b{font-size:19px}.course time{white-space:nowrap;font-weight:700}
+@media(max-width:600px){.course .c{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--sky);border-block:3px solid var(--line)"><div class="wrap">
+  <h2>現成系統，直接帶走</h2>
+  <p class="note">一次買斷或月租都可以，價格依人數與功能調整，先聊再報價。</p>
+  <div class="prod" id="prod"></div>
+</div></section>
+
+<section class="band" id="course"><div class="wrap split">
+  <div>
+    <h2>AI 偷懶實作課</h2>
+    <p style="font-size:18px">不會寫程式也能上。帶著你公司的痛點來，課堂上就做出第一版。</p>
+    <div class="course" id="courses"></div>
+  </div>
+  <form class="card" id="courseForm" novalidate>
+    <h3 style="font-size:22px">報名</h3>
+    <label for="cCourse">課程</label><select id="cCourse"></select>
+    <label for="cName">姓名</label><input id="cName" autocomplete="name" required>
+    <label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email" required>
+    <label for="cContact">LINE 或電話</label><input id="cContact">
+    <label for="cQty">人數</label><input id="cQty" type="number" min="1" max="20" value="1" inputmode="numeric">
+    <div class="err" id="cErr"></div>
+    <button class="btn" type="submit" style="width:100%">送出報名</button>
+    <div class="ok" id="cOk">報名成功！我們會用 Email 確認名額與繳費方式。</div>
+  </form>
+</div></section>
+
+<section class="band" id="consult" style="background:var(--ink);color:var(--bg)"><div class="wrap split">
+  <div>
+    <h2 style="color:var(--yel)">直接找我們幫你做</h2>
+    <p style="font-size:18px">說說你公司現在最煩的事。我們會先免費評估能不能用 AI 解決、大概要多少錢，再決定要不要做。</p>
+    <p class="note" style="color:inherit;opacity:.8">通常 1–2 個工作天內回覆。</p>
+  </div>
+  <form class="card" id="consultForm" novalidate style="color:var(--ink)">
+    <label for="qName">姓名</label><input id="qName" autocomplete="name" required>
+    <label for="qCompany">公司或店名（選填）</label><input id="qCompany" autocomplete="organization">
+    <label for="qEmail">Email</label><input id="qEmail" type="email" autocomplete="email">
+    <label for="qContact">LINE 或電話</label><input id="qContact">
+    <label for="qSys">想要哪一套</label><select id="qSys"></select>
+    <label for="qNeed">遇到的狀況</label><textarea id="qNeed" rows="4" placeholder="例如：20 個員工、兩個門市，月底對打卡要花兩天"></textarea>
+    <label for="qBudget">預算</label><select id="qBudget"><option>還不確定</option><option>2 萬以內</option><option>2–5 萬</option><option>5–10 萬</option><option>10 萬以上</option></select>
+    <div class="err" id="qErr"></div>
+    <button class="btn red" type="submit" style="width:100%">送出諮詢</button>
+    <div class="ok" id="qOk">收到！我們會盡快聯絡你。</div>
+  </form>
+</div></section>
+
+<footer class="band" style="padding-block:28px;border-top:3px solid var(--line)"><div class="wrap note" id="foot">© AI 偷懶研究所・IG @ai.lazylab</div></footer>
+
+<script>
+{
+const API_URL = ''; // ← 貼上 Apps Script 部署網址（.../exec）。留空時為示範模式，資料不會送出。
+const IMG = {
+  avatar:'https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/cdee0234-fa1e-4350-84a3-7e5642108ff5.jpeg',
+  hero:'https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/6e72bfe4-fbf1-4ae5-acea-dc27164f89fe.jpeg'
+};
+const SYS = [
+  {k:'打卡',id:'sys-daka',name:'手機定位打卡系統',img:'https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/d84fdcf3-d455-4e58-b99d-e9f13387061c.jpeg',
+   pain:['月底對打卡紙對到半夜','有人代打卡、有人忘記打','加班費算錯，員工不開心'],fix:['手機定位打卡，人不在就打不了','排班、請假、特休自動算','月底報表一鍵匯出']},
+  {k:'會議',id:'sys-meeting',name:'AI 會議記錄',img:'https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/32134cd3-ec66-43f2-8dd3-b2907fc67d75.jpeg',
+   pain:['開完會沒人想寫記錄','一小時的會要整理兩小時','交辦事項會後就沒人記得'],fix:['錄音上傳，自動整理摘要','待辦、負責人、期限一條條列好','自動寄給每位與會者']},
+  {k:'客服',id:'sys-cs',name:'LINE AI 客服',img:'https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/329a8b7a-672c-4e40-ae17-d62a5ba7df4b.jpeg',
+   pain:['晚上還在回營業時間','同樣問題一天回五十次','漏回一則，客人就跑了'],fix:['常見問題 24 小時自動回','報價、預約自動帶填表單','複雜問題才轉給真人']},
+  {k:'庫存',id:'sys-stock',name:'掃碼庫存盤點',img:'https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/ff362521-551f-40ae-b082-0ec1b1bc0959.jpeg',
+   pain:['Excel 跟倉庫永遠對不起來','賣完了表上還顯示有貨','客人下單才發現沒貨'],fix:['手機掃條碼記進出貨','快沒貨自動通知補貨','月底盤點一鍵出報表']},
+  {k:'履歷',id:'sys-cv',name:'AI 履歷初篩',img:'https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/5316f1cf-814b-442b-9bc9-1f46d143f574.jpeg',
+   pain:['徵一個人收到兩百封履歷','一封封看到眼睛花','好人選被埋在最下面'],fix:['依職缺條件幫每份履歷評分','優缺點一句話整理好','面試邀請信也幫你擬好；最後由你決定']},
+  {k:'提醒',id:'sys-remind',name:'合約到期提醒',img:'https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/ac467a5e-047e-4a19-b74c-800fb0251887.jpeg',
+   pain:['合約到期忘了續約被罰','證照、保險、租約日期到處散','想起來時已經來不及'],fix:['上傳合約，AI 抓出到期日','到期前一個月、一週、一天提醒','LINE 和 Email 都會通知負責人']}
+];
+const DEMO = {ok:true,plan:{name:'偷懶會員（示範價格）',price:'NT$299 / 月',payUrl:''},
+  preview:[{title:'打卡系統完整提示詞＋試算表樣板',cat:'系統範本'},{title:'會議記錄：錄音到待辦清單的提示詞',cat:'提示詞'},{title:'LINE 官方帳號接 AI 的設定步驟',cat:'實作教學'}],
+  products:[{name:'手機定位打卡系統',pain:'對打卡、算加班',plan:'一次買斷',price:'洽詢'},{name:'LINE AI 客服',pain:'重複問題回不完',plan:'月租',price:'洽詢'},{name:'掃碼庫存盤點',pain:'帳實不符',plan:'一次買斷',price:'洽詢'}],
+  courses:[{id:'demo1',name:'AI 偷懶實作課：一天做出公司第一套系統',date:'2027/01/16',place:'雲林',price:'洽詢',seats:20,desc:'帶筆電，現場做出打卡或請假系統'}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FALLBACK='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#BFDDF7"/><ellipse cx="200" cy="210" rx="130" ry="70" fill="#fff" stroke="#2B2B3A" stroke-width="8"/><circle cx="130" cy="170" r="58" fill="#fff" stroke="#2B2B3A" stroke-width="8"/><path d="M85 130q-6-30 18-34q4-24 28-14q16-20 32 4z" fill="#FF5A4E" stroke="#2B2B3A" stroke-width="6"/><path d="M100 160h24M140 160h24" stroke="#2B2B3A" stroke-width="7" stroke-linecap="round"/><path d="M118 178h28l-14 16z" fill="#FFB020" stroke="#2B2B3A" stroke-width="5"/></svg>');
+function setImg(el,src){el.onerror=()=>{el.onerror=null;el.src=FALLBACK};el.src=src||FALLBACK}
+document.querySelectorAll('[data-img]').forEach(el=>setImg(el,IMG[el.dataset.img]));
+
+async function api(action,data){
+  if(!API_URL){await new Promise(r=>setTimeout(r,400));return demo(action,data)}
+  try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data})});return await r.json()}
+  catch(e){return{ok:false,error:'網路連線失敗，請稍後再試'}}
+}
+function demo(action,d){
+  if(action==='public')return DEMO;
+  if(action==='login')return d.email==='demo@lazylab.tw'&&d.password==='demo1234'?{ok:true,token:'demo',name:'示範會員',expires:'2027/12/31'}:{ok:false,error:'示範模式：請用 demo@lazylab.tw / demo1234 登入'};
+  if(action==='content')return{ok:true,items:[{title:'打卡系統完整提示詞',cat:'系統範本',summary:'複製貼給 AI 就能生出第一版',body:'（示範內容）\n你是一位 Google Apps Script 工程師，請幫我做一個員工打卡網頁……',link:'',updated:'2026/12/05'},{title:'會議記錄自動整理流程',cat:'實作教學',summary:'錄音 → 逐字稿 → 摘要與待辦',body:'（示範內容）',link:'',updated:'2026/12/05'}]};
+  return{ok:true};
+}
+
+/* 系統卡片 */
+$('#sysGrid').innerHTML=SYS.map(s=>`<article class="sys" id="${s.id}"><div class="ph"><img data-sys="${s.id}" alt="${esc(s.name)}示意圖"></div><div class="bd">
+<h3>${esc(s.name)}</h3><ul class="pain">${s.pain.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><ul class="fix">${s.fix.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+<span class="kw">IG 留言關鍵字「${esc(s.k)}」</span><a class="btn" href="#consult" data-want="${esc(s.k)}">我想要一套</a></div></article>`).join('');
+SYS.forEach(s=>setImg(document.querySelector(`[data-sys="${s.id}"]`),s.img||IMG.hero));
+const opts=SYS.map(s=>`<option value="${esc(s.k)}">${esc(s.name)}</option>`).join('');
+$('#lKey').innerHTML=opts;$('#qSys').innerHTML=opts+'<option value="其他">其他需求</option>';
+document.addEventListener('click',e=>{const w=e.target.closest('[data-want]');if(w){$('#qSys').value=w.dataset.want}});
+
+/* 從 IG 連結帶進來：#sys-daka 或 ?k=打卡 */
+function focusSys(){
+  const k=new URLSearchParams(location.search).get('k');const byK=SYS.find(s=>s.k===k);
+  const id=byK?byK.id:location.hash.slice(1);const s=SYS.find(x=>x.id===id);if(!s)return;
+  document.querySelectorAll('.sys.hl').forEach(x=>x.classList.remove('hl'));
+  const el=document.getElementById(s.id);el.classList.add('hl');el.scrollIntoView({block:'start'});
+  $('#lKey').value=s.k;$('#qSys').value=s.k;
+}
+addEventListener('hashchange',focusSys);setTimeout(focusSys,50);
+
+/* 公開資料 */
+api('public',{}).then(d=>{
+  if(!d.ok)return;
+  $('#planPrice').textContent=d.plan.price||'';$('#planName').textContent=d.plan.name||'';
+  if(d.plan.payUrl){$('#payBtn').href=d.plan.payUrl;$('#payBtn').textContent='立即訂閱'}
+  $('#preview').innerHTML=(d.preview||[]).map(p=>`<div><small>${esc(p.cat)}</small>${esc(p.title)}</div>`).join('')||'<div>內容準備中</div>';
+  $('#prod').innerHTML=(d.products||[]).map(p=>`<div><b>${esc(p.name)}</b><span class="note">解決：${esc(p.pain)}</span><p style="margin:8px 0 0">${esc(p.plan)}・<span class="price">${esc(p.price)}</span></p></div>`).join('')||'<div>整理中，先找我們聊聊</div>';
+  const cs=d.courses||[];
+  $('#courses').innerHTML=cs.map(c=>`<div class="c"><div><b>${esc(c.name)}</b><div class="note">${esc(c.place)}・${esc(c.desc)}</div></div><div><time>${esc(c.date)}</time><div class="note">${esc(c.price)}・名額 ${esc(c.seats)}</div></div></div>`).join('')||'<p class="note">下一梯次規劃中，留下諮詢我們會通知你。</p>';
+  $('#cCourse').innerHTML=cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}（${esc(c.date)}）</option>`).join('');
+});
+
+/* 表單共用 */
+function bindForm(form,errEl,okEl,build,action){
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const data=build();errEl.textContent='';
+    if(data===null)return;const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='送出中…';
+    const r=await api(action,data);btn.disabled=false;btn.textContent=btn.dataset.t||btn.textContent.replace('送出中…','送出');
+    if(r.ok){okEl.style.display='block';form.querySelectorAll('input:not([type=number]),textarea').forEach(i=>i.value='')}else errEl.textContent=r.error||'送出失敗';
+  });
+  const b=form.querySelector('button[type=submit]');b.dataset.t=b.textContent;
+}
+const need=(v,el,msg)=>{if(!v){el.textContent=msg;return false}return true};
+const isMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+bindForm($('#leadForm'),$('#lErr'),$('#lOk'),()=>{const n=$('#lName').value.trim(),m=$('#lEmail').value.trim();
+  if(!n||!isMail(m)){$('#lErr').textContent='請填稱呼和正確的 Email';return null}
+  return{name:n,email:m,ig:$('#lIg').value.trim(),key:$('#lKey').value,src:new URLSearchParams(location.search).get('k')?'IG':'網站'}},'lead');
+bindForm($('#consultForm'),$('#qErr'),$('#qOk'),()=>{const n=$('#qName').value.trim(),m=$('#qEmail').value.trim(),c=$('#qContact').value.trim();
+  if(!n||(!isMail(m)&&!c)){$('#qErr').textContent='請留姓名，以及 Email 或 LINE／電話';return null}
+  return{name:n,company:$('#qCompany').value.trim(),email:m,contact:c,system:$('#qSys').value,need:$('#qNeed').value.trim(),budget:$('#qBudget').value}},'consult');
+bindForm($('#courseForm'),$('#cErr'),$('#cOk'),()=>{const n=$('#cName').value.trim(),m=$('#cEmail').value.trim();
+  if(!$('#cCourse').value){$('#cErr').textContent='目前沒有開放報名的課程';return null}
+  if(!n||!isMail(m)){$('#cErr').textContent='請填姓名和正確的 Email';return null}
+  return{courseId:$('#cCourse').value,name:n,email:m,contact:$('#cContact').value.trim(),qty:+$('#cQty').value||1}},'course');
+
+/* 會員 */
+let token='';try{token=sessionStorage.getItem('ll_token')||''}catch(e){}
+let items=[],cat='全部';
+function drawLib(){
+  const q=$('#q').value.trim().toLowerCase();
+  const list=items.filter(i=>(cat==='全部'||i.cat===cat)&&(!q||(i.title+i.summary+i.body).toLowerCase().includes(q)));
+  $('#lib').innerHTML=list.map(i=>`<article class="item"><h3>${esc(i.title)}</h3><div class="note">${esc(i.cat)}・更新 ${esc(i.updated)}</div><p style="margin:8px 0 0">${esc(i.summary)}</p>${i.body?`<pre>${esc(i.body)}</pre><button class="chip" type="button" data-copy="${esc(i.body)}" style="margin-top:10px">複製內容</button>`:''}${i.link?` <a class="chip" style="display:inline-flex;align-items:center;margin-top:10px;text-decoration:none" href="${esc(i.link)}" target="_blank" rel="noopener">開啟連結</a>`:''}</article>`).join('')||'<p class="note">找不到符合的內容</p>';
+}
+async function loadMember(name){
+  const r=await api('content',{token});
+  if(!r.ok){token='';try{sessionStorage.removeItem('ll_token')}catch(e){}return false}
+  items=r.items||[];const cats=['全部',...new Set(items.map(i=>i.cat).filter(Boolean))];
+  $('#cats').innerHTML=cats.map(c=>`<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+  if(name)$('#hello').textContent=name+'，歡迎回來';
+  $('#memberOut').hidden=true;$('#memberIn').hidden=false;drawLib();return true;
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;$('#cats').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLib()});
+$('#q').addEventListener('input',drawLib);
+$('#lib').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已複製'}catch(err){b.textContent='請手動選取複製'}});
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('#mErr').textContent='';
+  const r=await api('login',{email:$('#mEmail').value.trim(),password:$('#mPw').value});
+  if(!r.ok){$('#mErr').textContent=r.error;return}
+  token=r.token;try{sessionStorage.setItem('ll_token',token)}catch(err){}
+  $('#mPw').value='';loadMember(r.name);
+});
+$('#logout').addEventListener('click',async()=>{await api('logout',{token});token='';try{sessionStorage.removeItem('ll_token')}catch(e){}$('#memberIn').hidden=true;$('#memberOut').hidden=false});
+if(token)loadMember('');
+if(!API_URL)$('#foot').textContent+='・目前為示範模式（會員區可用 demo@lazylab.tw / demo1234 試登入）';
+}
+</script>
+</body>
+</html>

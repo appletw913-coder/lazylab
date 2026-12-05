@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>偷懶研究所後台</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 安靜好用的工作後台  IDEA: 研究所的登記簿  PICTURE: 表格本身
+   COLOUR/TYPE: 白底墨字，研究所黃只標示目前分頁與重點；Noto Sans TC  LAYOUT: 頂部分頁、下方表格與編輯面板 */
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F2,#17171E);--paper:light-dark(#fff,#23232C);--ink:light-dark(#22222C,#EEEDE8);--mute:light-dark(#6B6A78,#A9A7B6);--line:light-dark(#DDDAD0,#3A3A46);--yel:#FFD84D;--red:#E5483D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);min-height:44px;font-size:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--yel);color:#22222C;font-weight:700;cursor:pointer}
+.btn.plain{background:var(--paper);color:var(--ink);border-color:var(--line)}.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#login{max-width:380px;margin:12vh auto;padding:28px;background:var(--paper);border:1.5px solid var(--line);border-radius:18px}
+#login h1{margin:0 0 6px;font-size:26px}
+header{display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px);background:var(--paper);border-bottom:1.5px solid var(--line);position:sticky;top:0;z-index:5}
+header b{font-size:18px;flex:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;cursor:pointer;font-weight:700;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--yel);color:#22222C}
+main{padding:18px max(4vw,14px);max-width:1400px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}.bar h2{margin:0 auto 0 0;font-size:22px}
+.scroll{overflow-x:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;max-width:340px}
+th{position:sticky;top:0;background:var(--paper);font-weight:700;white-space:nowrap}
+td{white-space:pre-wrap;overflow-wrap:anywhere}
+tr.click{cursor:pointer}tr.click:hover td{background:light-dark(#FFF8D6,#2E2B1E)}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--yel);color:#22222C;font-weight:700;white-space:nowrap}
+dialog{border:1.5px solid var(--line);border-radius:16px;padding:0;width:min(640px,94vw);background:var(--paper);color:var(--ink)}
+dialog form{padding:20px;display:grid;gap:10px;max-height:82vh;overflow:auto}
+dialog label{font-weight:700;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.msg{min-height:1.4em;font-weight:700}
+</style>
+
+<section id="login">
+  <h1>偷懶研究所後台</h1>
+  <p class="note">密碼在 Google 試算表「Settings」表的 ADMIN_PASSWORD。</p>
+  <form id="lf"><input id="pw" type="password" placeholder="管理密碼" autocomplete="current-password"><div class="msg" id="lmsg" style="color:var(--red)"></div><button class="btn" style="width:100%">登入</button></form>
+</section>
+
+<div id="app" hidden>
+  <header><b>偷懶研究所後台</b><nav class="tabs" id="tabs" role="tablist"></nav><button class="btn plain" id="out" type="button">登出</button></header>
+  <main>
+    <div class="bar"><h2 id="title"></h2><input id="q" placeholder="搜尋" style="max-width:240px"><button class="btn plain" id="reload" type="button">重新整理</button><button class="btn" id="add" type="button">新增</button></div>
+    <div id="memBox"></div>
+    <p class="note" id="hint"></p>
+    <div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+  </main>
+</div>
+
+<dialog id="dlg"><form id="ef" method="dialog"><h3 id="dt" style="margin:0"></h3><div id="fields" style="display:grid;gap:10px"></div>
+  <div class="msg" id="emsg" style="color:var(--red)"></div>
+  <div class="row"><button class="btn red" id="del" type="button">刪除</button><button class="btn plain" value="cancel" formnovalidate>取消</button><button class="btn" id="save" type="button">儲存</button></div></form></dialog>
+
+<script>
+{
+const API_URL = ''; // ← 貼上 Apps Script 部署網址（與前台相同）
+const TABS = [
+  {s:'Consults',t:'接案諮詢',edit:true,hint:'點一列可以改「狀態」和「備註」。'},
+  {s:'Leads',t:'免費名單'},
+  {s:'CourseSignups',t:'課程報名',edit:true,hint:'點一列可以改狀態。'},
+  {s:'Members',t:'會員',hint:'開通或續訂：填 Email 和月數，系統會產生新密碼並寄給對方。'},
+  {s:'Content',t:'會員內容',edit:true,add:true,del:true},
+  {s:'Products',t:'現成系統',edit:true,add:true,del:true},
+  {s:'Courses',t:'課程',edit:true,add:true,del:true},
+  {s:'Freebies',t:'免費提示詞',edit:true,add:true,del:true,hint:'關鍵字要和 IG 留言關鍵字一樣，例如「打卡」。'},
+  {s:'Settings',t:'設定',edit:true,hint:'改 SITE_URL、PLAN_PRICE、PLAN_PAY_URL、ADMIN_EMAIL 等。'}
+];
+const LONG = ['內容','需求說明','說明','摘要','備註','值'];
+const LOCK = {Consults:['時間','姓名','公司','Email','LINE 或電話','系統','需求說明','預算'],CourseSignups:['時間','課程','姓名','Email','LINE 或電話','人數'],Settings:['鍵','說明']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token='';try{token=sessionStorage.getItem('ll_admin')||''}catch(e){}
+let cur=TABS[0],data={headers:[],rows:[]},editing=null;
+
+async function api(action,d){
+  if(!API_URL)return{ok:false,error:'還沒設定 API_URL（請先部署 Apps Script）'};
+  try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...d})});const j=await r.json();
+    if(j.relogin){token='';try{sessionStorage.removeItem('ll_admin')}catch(e){}show(false)}return j}
+  catch(e){return{ok:false,error:'網路連線失敗'}}
+}
+function show(on){$('#login').hidden=on;$('#app').hidden=!on;if(on)openTab(cur)}
+const fmt=v=>{if(typeof v==='string'&&/^\d{4}-\d\d-\d\dT/.test(v)){const d=new Date(v);return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}return v};
+
+$('#tabs').innerHTML=TABS.map((t,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}">${t.t}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openTab(TABS[+b.dataset.i])});
+
+async function openTab(t){
+  cur=t;$('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',TABS[+b.dataset.i]===t));
+  $('#title').textContent=t.t;$('#hint').textContent=t.hint||'';$('#add').hidden=!t.add;
+  $('#memBox').innerHTML=t.s==='Members'?`<form class="mem" id="mf"><div><label class="note">Email</label><input id="mEmail" type="email"></div><div><label class="note">姓名</label><input id="mName"></div><div><label class="note">開通月數</label><input id="mMonths" type="number" min="1" max="24" value="1"></div><button class="btn" type="submit">開通／續訂並寄密碼</button><div class="msg" id="mmsg" style="grid-column:1/-1"></div></form>`:'';
+  $('#tb').innerHTML='<tr><td>載入中…</td></tr>';$('#th').innerHTML='';
+  const r=await api('admin_list',{sheet:t.s});
+  if(!r.ok){$('#tb').innerHTML=`<tr><td>${esc(r.error)}</td></tr>`;return}
+  data=r;draw();
+}
+function draw(){
+  const q=$('#q').value.trim().toLowerCase();
+  const rows=data.rows.filter(r=>!q||Object.values(r).join(' ').toLowerCase().includes(q));
+  $('#th').innerHTML='<tr>'+data.headers.map(h=>`<th>${esc(h)}</th>`).join('')+(cur.s==='Members'?'<th></th>':'')+'</tr>';
+  $('#tb').innerHTML=rows.map(r=>`<tr class="${cur.edit?'click':''}" data-k="${esc(r[data.headers[0]])}">`+data.headers.map(h=>{let v=fmt(r[h]);if(h==='狀態')v=`<span class="tag">${esc(v)}</span>`;else v=esc(String(v).slice(0,160));return `<td>${v}</td>`}).join('')+
+    (cur.s==='Members'?`<td><button class="btn plain" type="button" data-st="${esc(r['Email'])}" data-to="${r['狀態']==='停用'?'啟用':'停用'}">${r['狀態']==='停用'?'啟用':'停用'}</button></td>`:'')+'</tr>').join('')||`<tr><td colspan="${data.headers.length}">還沒有資料</td></tr>`;
+}
+$('#q').addEventListener('input',draw);$('#reload').addEventListener('click',()=>openTab(cur));
+
+$('#tb').addEventListener('click',async e=>{
+  const st=e.target.closest('[data-st]');
+  if(st){st.disabled=true;const r=await api('admin_member_status',{email:st.dataset.st,status:st.dataset.to});if(!r.ok)alertMsg(r.error);openTab(cur);return}
+  const tr=e.target.closest('tr.click');if(!tr||!cur.edit)return;
+  edit(data.rows.find(r=>String(r[data.headers[0]])===tr.dataset.k));
+});
+$('#add').addEventListener('click',()=>edit(null));
+function alertMsg(m){$('#hint').textContent=m}
+
+function edit(row){
+  editing=row;$('#dt').textContent=(row?'編輯':'新增')+cur.t;$('#emsg').textContent='';$('#del').hidden=!(row&&cur.del);
+  const lock=LOCK[cur.s]||[];
+  $('#fields').innerHTML=data.headers.filter(h=>!(h==='ID'&&!row)&&h!=='更新時間').map(h=>{
+    const v=row?fmt(row[h]):'';const ro=(lock.includes(h)||h==='ID')?' readonly':'';
+    let input;
+    if(h==='狀態'&&cur.s==='Consults')input=`<select data-h="${esc(h)}">${['新諮詢','聯絡中','已報價','成交','不適合'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`;
+    else if(h==='狀態'&&cur.s==='CourseSignups')input=`<select data-h="${esc(h)}">${['待確認','已繳費','已取消'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`;
+    else if(['僅會員','上架','開放報名'].includes(h))input=`<select data-h="${esc(h)}">${['是','否'].map(o=>`<option${(o===v||(o==='是'&&v===''))?' selected':''}>${o}</option>`).join('')}</select>`;
+    else if(LONG.includes(h))input=`<textarea data-h="${esc(h)}" rows="${h==='內容'?10:4}"${ro}>${esc(v)}</textarea>`;
+    else input=`<input data-h="${esc(h)}" value="${esc(v)}"${ro}${h==='日期'?' placeholder="2027/01/16"':''}>`;
+    return `<label>${esc(h)}${input}</label>`}).join('');
+  $('#dlg').showModal();
+}
+$('#save').addEventListener('click',async()=>{
+  const row=Object.assign({},editing||{});$('#fields').querySelectorAll('[data-h]:not([readonly])').forEach(i=>row[i.dataset.h]=i.value);
+  $('#save').disabled=true;const r=await api('admin_save',{sheet:cur.s,row});$('#save').disabled=false;
+  if(!r.ok){$('#emsg').textContent=r.error;return}$('#dlg').close();openTab(cur);
+});
+$('#del').addEventListener('click',async()=>{
+  if($('#del').dataset.sure!=='1'){$('#del').dataset.sure='1';$('#del').textContent='再按一次確認刪除';return}
+  $('#del').dataset.sure='';$('#del').textContent='刪除';
+  const r=await api('admin_delete',{sheet:cur.s,key:editing[data.headers[0]]});if(!r.ok){$('#emsg').textContent=r.error;return}$('#dlg').close();openTab(cur);
+});
+$('#dlg').addEventListener('close',()=>{$('#del').dataset.sure='';$('#del').textContent='刪除'});
+
+document.addEventListener('submit',async e=>{
+  if(e.target.id==='lf'){e.preventDefault();$('#lmsg').textContent='';const r=await api('admin_login',{password:$('#pw').value});
+    if(!r.ok){$('#lmsg').textContent=r.error;return}token=r.token;try{sessionStorage.setItem('ll_admin',token)}catch(err){}$('#pw').value='';show(true)}
+  if(e.target.id==='mf'){e.preventDefault();$('#mmsg').textContent='處理中…';
+    const r=await api('admin_add_member',{email:$('#mEmail').value.trim(),name:$('#mName').value.trim(),months:+$('#mMonths').value||1});
+    $('#mmsg').textContent=r.ok?`已開通，到期日 ${r.expires}，密碼已寄出`:r.error;if(r.ok)openTab(cur)}
+});
+$('#out').addEventListener('click',()=>{token='';try{sessionStorage.removeItem('ll_admin')}catch(e){}show(false)});
+if(token)show(true);
+}
+</script>
+</body>
+</html>
