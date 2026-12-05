@@ -35,7 +35,7 @@ const DEFAULT_SETTINGS = [
 function setup() {
   const ss = SpreadsheetApp.getActive();
   Object.keys(SHEETS).forEach(name => {
-    let sh = ss.getSheetByName(name);
+    let sh = findSheet_(ss, name);
     if (!sh) sh = ss.insertSheet(name);
     if (sh.getLastRow() === 0) {
       sh.appendRow(SHEETS[name]);
@@ -43,7 +43,7 @@ function setup() {
       sh.getRange(1, 1, 1, SHEETS[name].length).setFontWeight('bold').setBackground('#FFD84D');
     }
   });
-  const st = ss.getSheetByName('Settings');
+  const st = findSheet_(ss, 'Settings');
   if (st.getLastRow() === 1) {
     DEFAULT_SETTINGS.forEach(r => st.appendRow(r));
     const pw = randomString_(12);
@@ -51,7 +51,7 @@ function setup() {
     setSetting_('ADMIN_EMAIL', Session.getEffectiveUser().getEmail());
     Logger.log('後台管理密碼：' + pw);
   }
-  const fb = ss.getSheetByName('Freebies');
+  const fb = findSheet_(ss, 'Freebies');
   if (fb.getLastRow() === 1) {
     [['打卡', '打卡系統提示詞', '把你的打卡系統需求寫在這裡，由後台修改。'],
      ['會議', '會議記錄提示詞', '由後台修改。'],
@@ -60,7 +60,7 @@ function setup() {
      ['履歷', '履歷篩選提示詞', '由後台修改。'],
      ['提醒', '到期提醒提示詞', '由後台修改。']].forEach(r => fb.appendRow(r));
   }
-  const d = ss.getSheetByName('Sheet1') || ss.getSheetByName('工作表1');
+  const d = findSheet_(ss, 'Sheet1') || findSheet_(ss, '工作表1');
   if (d && d.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(d);
 }
 
@@ -268,7 +268,8 @@ function admin_(a, b) {
 
 /* ---------------- 工具 ---------------- */
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function sheet_(n) { return SpreadsheetApp.getActive().getSheetByName(n); }
+function findSheet_(ss, n) { return ss.getSheets().filter(function (x) { return x.getName() === n; })[0] || null; }
+function sheet_(n) { return findSheet_(SpreadsheetApp.getActive(), n); }
 function rows_(n) {
   const sh = sheet_(n); if (!sh || sh.getLastRow() < 2) return [];
   const v = sh.getDataRange().getValues(), h = v.shift();
