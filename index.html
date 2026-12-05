@@ -52,7 +52,7 @@ label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><img data-img="avatar" alt="">AI 偷懶研究所</a>
-  <nav class="nav"><a href="#systems">偷懶系統</a><a href="#free">免費提示詞</a><a href="#member">會員區</a><a href="#course">課程</a><a href="#consult">找我們做</a></nav>
+  <nav class="nav"><a href="#systems">偷懶系統</a><a href="#free">免費提示詞</a><a href="#pricing">方案</a><a href="#member">會員區</a><a href="#course">課程</a><a href="#consult">找我們做</a></nav>
   <a class="btn mini" href="#consult">找我們做</a>
 </div></header>
 
@@ -136,6 +136,54 @@ form .btn{width:100%;margin-top:6px}
 </div></section>
 
 <style>
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;align-items:stretch}
+.tier{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:28px;padding:26px 22px 22px;box-shadow:var(--sh)}
+.tier h3{font-size:21px;margin-bottom:2px}
+.tier .who{color:#6E6A76;font-size:15px;font-weight:500;margin:0 0 14px}
+.tier .pr{display:flex;align-items:baseline;gap:6px;margin-bottom:16px}
+.tier .pr b{font-size:40px;font-weight:900;line-height:1;color:var(--ink)}
+.tier .pr span{font-weight:700;color:#6E6A76}
+.tier ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px;flex:1}
+.tier li{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.5}
+.tier li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--mint);color:#176B45;font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.tier li.no{color:#A7A1AE}.tier li.no::before{content:"–";background:#F1ECE4;color:#A7A1AE}
+.tier .btn{width:100%}
+.tier.hot{background:var(--ink);color:#fff;transform:translateY(-6px)}
+.tier.hot .who,.tier.hot .pr span{color:#CFCAD6}.tier.hot .pr b{color:var(--yel)}
+.tier.hot li::before{background:var(--yel);color:var(--ink)}
+.tier .tag{position:absolute;top:-13px;left:22px;background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:999px}
+.tier .soon{display:inline-block;font-size:12px;font-weight:900;background:var(--yel);color:var(--ink);border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}.tier.hot{transform:none}}
+</style>
+<section class="band" id="pricing"><div class="wrap">
+  <span class="eyebrow">方案</span>
+  <h2>想學就上課，<br>懶得做就直接用</h2>
+  <p class="lead">系統免費就能開始用，人多、功能要多再升級。想知道怎麼做出來的，學院會員把做法全部教給你。</p>
+  <div class="tiers">
+    <article class="tier">
+      <h3>免費</h3><p class="who">先試試看</p>
+      <div class="pr"><b>$0</b></div>
+      <ul><li>系統免費版（上線後開放，有人數與功能限制）</li><li>每支影片一組提示詞</li><li>試看 1–2 篇教學</li><li class="no">完整版功能</li><li class="no">全部教學與範本</li></ul>
+      <a class="btn ghost" href="#free">先拿提示詞</a>
+    </article>
+    <article class="tier hot">
+      <span class="tag">主打</span>
+      <h3>系統會員<span class="soon">即將上線</span></h3><p class="who">不想自己做，直接用</p>
+      <div class="pr"><b>$88</b><span>／月</span></div>
+      <ul><li>所有系統完整版，不限功能</li><li>新系統上線就能用</li><li>資料自動備份，可匯出 Excel</li><li>每支影片一組提示詞</li><li class="no">全部教學與範本</li></ul>
+      <a class="btn" href="#consult" data-want="系統會員">搶先登記</a>
+    </article>
+    <article class="tier">
+      <h3>學院會員</h3><p class="who">想學會自己做</p>
+      <div class="pr"><b>$299</b><span>／月</span></div>
+      <ul><li>包含系統會員全部內容</li><li>全部提示詞庫</li><li>完整實作教學與實作紀錄</li><li>簡易版系統範本，帶回公司改</li><li>新系統附「怎麼做出來」</li></ul>
+      <a class="btn ghost" href="#member">我要開通</a>
+    </article>
+  </div>
+  <p class="note" style="margin-top:18px">要照你公司的流程改，或做一套全新的系統？<a href="#consult" style="color:var(--red);font-weight:700">找我們客製</a>，另外報價。</p>
+</div></section>
+
+<style>
 .plan{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:20px 0 18px}
 .plan b{font-size:clamp(30px,5vw,42px);font-weight:900;color:var(--red)}
 .prev{display:grid;gap:10px;margin-top:22px}
@@ -153,8 +201,8 @@ form .btn{width:100%;margin-top:6px}
   <div id="memberOut" class="split">
     <div>
       <span class="eyebrow">會員</span>
-      <h2>偷懶會員區</h2>
-      <p class="lead">每週更新：完整提示詞、系統範本、實作教學和試算表樣板，照著做就能把系統帶回你公司。</p>
+      <h2>學院會員區</h2>
+      <p class="lead">持續更新：完整提示詞、實作教學、實作紀錄和簡易版系統範本，照著做就能把系統帶回你公司。系統完整版上線後，學院會員一併可用。</p>
       <div class="plan"><b id="planPrice"></b><span id="planName" class="note"></span></div>
       <a class="btn" id="payBtn" href="#consult">我要開通</a>
       <div class="prev" id="preview"></div>
@@ -186,8 +234,8 @@ form .btn{width:100%;margin-top:6px}
 </style>
 <section class="band" style="background:var(--sky)"><div class="wrap">
   <span class="eyebrow" style="background:#fff">現成系統</span>
-  <h2>現成系統，直接帶走</h2>
-  <p class="lead">一次買斷或月租都可以，價格依人數與功能調整，先聊再報價。</p>
+  <h2>要照你公司的流程做？</h2>
+  <p class="lead">系統會員用的是標準版。要改流程、接你現有的資料，或做一套全新的系統，我們幫你客製，依人數與功能報價。</p>
   <div class="prod" id="prod"></div>
 </div></section>
 
@@ -266,7 +314,7 @@ const SYS = [
   {k:'提醒',id:'sys-remind',name:'合約到期提醒',img:'https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/ac467a5e-047e-4a19-b74c-800fb0251887.jpeg',
    pain:['合約到期忘了續約被罰','證照、保險、租約日期到處散','想起來時已經來不及'],fix:['上傳合約，AI 抓出到期日','到期前一個月、一週、一天提醒','LINE 和 Email 都會通知負責人']}
 ];
-const DEMO = {ok:true,plan:{name:'偷懶會員（示範價格）',price:'NT$299 / 月',payUrl:''},
+const DEMO = {ok:true,plan:{name:'學院會員（示範價格）',price:'NT$299 / 月',payUrl:''},
   preview:[{title:'打卡系統完整提示詞＋試算表樣板',cat:'系統範本'},{title:'會議記錄：錄音到待辦清單的提示詞',cat:'提示詞'},{title:'LINE 官方帳號接 AI 的設定步驟',cat:'實作教學'}],
   products:[{name:'手機定位打卡系統',pain:'對打卡、算加班',plan:'一次買斷',price:'洽詢'},{name:'LINE AI 客服',pain:'重複問題回不完',plan:'月租',price:'洽詢'},{name:'掃碼庫存盤點',pain:'帳實不符',plan:'一次買斷',price:'洽詢'}],
   courses:[{id:'demo1',name:'AI 偷懶實作課：一天做出公司第一套系統',date:'2027/01/16',place:'雲林',price:'洽詢',seats:20,desc:'帶筆電，現場做出打卡或請假系統'}]};
@@ -294,7 +342,7 @@ $('#sysGrid').innerHTML=SYS.map(s=>`<article class="sys" id="${s.id}"><div class
 <a class="btn" href="#consult" data-want="${esc(s.k)}">我想要一套</a></div></article>`).join('');
 SYS.forEach(s=>setImg(document.querySelector(`[data-sys="${s.id}"]`),s.img||IMG.hero));
 const opts=SYS.map(s=>`<option value="${esc(s.k)}">${esc(s.name)}</option>`).join('');
-$('#lKey').innerHTML=opts;$('#qSys').innerHTML=opts+'<option value="其他">其他需求</option>';
+$('#lKey').innerHTML=opts;$('#qSys').innerHTML=opts+'<option value="系統會員">系統會員搶先登記（$88／月）</option><option value="其他">其他需求</option>';
 document.addEventListener('click',e=>{const w=e.target.closest('[data-want]');if(w){$('#qSys').value=w.dataset.want}});
 
 /* 從 IG 連結帶進來：#sys-daka 或 ?k=打卡 */
