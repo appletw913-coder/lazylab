@@ -107,6 +107,15 @@ label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
 .st{position:absolute;top:12px;right:12px;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--yel);color:var(--ink)}
 .ranks{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .ranks .chip span{opacity:.6;margin-left:4px}
+.sys .play{position:absolute;right:12px;bottom:12px;border:0;cursor:pointer;background:var(--red);color:#fff;font:inherit;font-size:14px;font-weight:800;border-radius:999px;padding:8px 14px;box-shadow:0 6px 16px rgba(255,91,69,.35)}
+.sys .play:hover{transform:translateY(-1px)}
+.sys .kw.l{bottom:56px}
+#vd{border:0;padding:0;background:transparent;max-width:min(92vw,420px);width:100%}
+#vd::backdrop{background:rgba(20,18,24,.82)}
+#vd video{width:100%;aspect-ratio:9/16;border-radius:22px;background:#000;display:block}
+#vd .vb{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+#vd .vb small{color:#fff;opacity:.8}
+#vd .vb button{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;background:#fff;color:#26232B;cursor:pointer}
 </style>
 <section class="band" id="systems"><div class="wrap">
   <span class="eyebrow">員工名冊</span>
@@ -328,7 +337,7 @@ const IMG = {
 const B='https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/';
 const RANK={1:['螺絲釘級',88],2:['專員級',138],3:['主管級',188]};
 const SYS = [
-  {k:"打卡",id:"sys-daka",animal:"柴犬",nick:"阿準",name:"打卡專員",rank:1,img:B+"284284bb-0cca-4901-a3b4-37067a7f39d0.jpeg",pain:["月底對打卡紙對到半夜", "有人代打卡、有人忘記打", "加班費算錯，員工不開心"],fix:["手機定位打卡，人不在就打不了", "排班、請假、特休自動算", "月底工時報表一鍵匯出"],free:1},
+  {k:"打卡",id:"sys-daka",vid:"https://assets.vidiq.com/compositions/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/ip3laapj0jbghqy70f1rfkkk.mp4",animal:"柴犬",nick:"阿準",name:"打卡專員",rank:1,img:B+"284284bb-0cca-4901-a3b4-37067a7f39d0.jpeg",pain:["月底對打卡紙對到半夜", "有人代打卡、有人忘記打", "加班費算錯，員工不開心"],fix:["手機定位打卡，人不在就打不了", "排班、請假、特休自動算", "月底工時報表一鍵匯出"],free:1},
   {k:"庫存",id:"sys-stock",animal:"倉鼠",nick:"囤囤",name:"倉管員",rank:1,img:B+"eea41afc-a614-4d2c-b988-523c4ee82b75.jpeg",pain:["Excel 跟倉庫永遠對不起來", "賣完了表上還顯示有貨", "客人下單才發現沒貨"],fix:["手機掃條碼記進出貨", "快沒貨自動通知補貨", "月底盤點一鍵出報表"],free:1},
   {k:"提醒",id:"sys-remind",animal:"貓頭鷹",nick:"叮叮",name:"提醒祕書",rank:1,img:B+"ce2c4c63-cce0-419a-80a3-7bd7c589548e.jpeg",pain:["合約到期忘了續約被罰", "證照、保險、租約日期到處散", "想起來時已經來不及"],fix:["上傳合約，AI 抓出到期日", "到期前一個月、一週、一天提醒", "LINE 和 Email 都會通知負責人"],free:1},
   {k:"報名",id:"sys-signup",animal:"企鵝",nick:"排排",name:"報名櫃台",rank:1,img:B+"1756e955-b62f-41f6-97e6-51d790096787.jpeg",pain:["報名名單和匯款對不起來", "活動當天簽到大排長龍", "通知信一封一封寄"],fix:["線上報名自動收名單", "匯款末五碼自動對帳", "QR code 簽到、通知一鍵群發"],free:0},
@@ -367,7 +376,7 @@ function demo(action,d){
 }
 
 /* 員工卡片 */
-$('#sysGrid').innerHTML=SYS.map(s=>`<article class="sys" id="${s.id}" data-r="${s.rank}"><div class="ph"><img data-sys="${s.id}" alt="${esc(s.animal+s.nick)}"><span class="st">受訓中</span><span class="kw">IG 留言「${esc(s.k)}」</span></div><div class="bd">
+$('#sysGrid').innerHTML=SYS.map(s=>`<article class="sys" id="${s.id}" data-r="${s.rank}"><div class="ph"><img data-sys="${s.id}" alt="${esc(s.animal+s.nick)}"><span class="st">受訓中</span><span class="kw${s.vid?' l':''}">IG 留言「${esc(s.k)}」</span>${s.vid?`<button class="play" type="button" data-vid="${esc(s.vid)}">▶ 看牠上班</button>`:''}</div><div class="bd">
 <div class="meta"><span class="rk r${s.rank}">${RANK[s.rank][0]}</span><span class="sal">$${RANK[s.rank][1]}<small>／月</small></span></div>
 <h3>${esc(s.name)}</h3><p class="who2">${esc(s.animal)}・${esc(s.nick)}</p><ul class="pain">${s.pain.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><hr><ul class="fix">${s.fix.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
 <a class="btn" href="#consult" data-want="${esc(s.k)}">搶先僱用</a></div></article>`).join('');
@@ -456,6 +465,12 @@ $('#logout').addEventListener('click',async()=>{await api('logout',{token});toke
 if(token)loadMember('');
 if(!API_URL)$('#foot').textContent+='・目前為示範模式（會員區可用 demo@lazylab.tw / demo1234 試登入）';
 }
+</script>
+<dialog id="vd" aria-label="工作示範影片"><video playsinline controls preload="none"></video><div class="vb"><small>介面為示意畫面</small><button type="button" id="vdX">關閉</button></div></dialog>
+<script>
+(function(){const d=document.getElementById('vd'),v=d.querySelector('video');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;v.src=b.dataset.vid;d.showModal();v.play().catch(()=>{})});
+function close(){v.pause();d.close()}document.getElementById('vdX').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('close',()=>v.pause());})();
 </script>
 </body>
 </html>
