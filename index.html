@@ -52,7 +52,7 @@ label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><img data-img="avatar" alt="">AI 偷懶研究所</a>
-  <nav class="nav"><a href="#systems">員工名冊</a><a href="#free">免費提示詞</a><a href="#pricing">方案</a><a href="#member">會員區</a><a href="#course">課程</a><a href="#consult">找我們做</a></nav>
+  <nav class="nav"><a href="#systems">員工名冊</a><a href="#free">免費提示詞</a><a href="#pricing">方案</a><a href="#path">學程</a><a href="#member">會員區</a><a href="#course">課程</a><a href="#consult">找我們做</a></nav>
   <a class="btn mini" href="#consult">找我們做</a>
 </div></header>
 
@@ -218,6 +218,28 @@ form .btn{width:100%;margin-top:6px}
 </div></section>
 
 <style>
+#path{background:linear-gradient(180deg,var(--bg),#FFF1C9 140%)}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+.stg{display:grid;gap:12px;margin-top:22px}
+.stg>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.stg>header h3{font-size:21px}.stg>header p{margin:0;color:var(--soft);font-size:14px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--card);border-radius:20px;padding:14px 18px;box-shadow:0 2px 10px rgba(80,50,20,.06)}
+.step .no{font:900 13px "Noto Sans TC",sans-serif;background:var(--ink);color:var(--yel);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.step b{font-size:17px;display:block;line-height:1.35}.step small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.step .bd{font-size:12px;font-weight:900;border-radius:8px;padding:3px 9px;white-space:nowrap}
+.bd.f{background:var(--mint);color:#1D7A4E}.bd.m{background:#FFE9E4;color:var(--red2)}
+@media(max-width:600px){.step{grid-template-columns:auto minmax(0,1fr)}.step .bd{grid-column:2;justify-self:start}}
+</style>
+<section class="band" id="path"><div class="wrap">
+  <span class="eyebrow">新手學程</span>
+  <h2>從沒用過 Claude，<br>到自己做出第一個系統</h2>
+  <p class="lead">22 堂、4 個階段，照順序看最順。第一階段免費，後面三階段在學院會員區。每堂都用真的在跑的系統當例子，課程陸續上架中。</p>
+  <div class="stages" id="stageChips"></div>
+  <div id="pathList"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px"><a class="btn" href="#member">開通學院會員</a><a class="btn ghost" href="https://www.instagram.com/ai.lazylab/" target="_blank" rel="noopener">IG 看免費短片</a></div>
+</div></section>
+
+<style>
 .plan{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:20px 0 18px}
 .plan b{font-size:clamp(30px,5vw,42px);font-weight:900;color:var(--red)}
 .prev{display:grid;gap:10px;margin-top:22px}
@@ -362,6 +384,39 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const FALLBACK='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#BFDDF7"/><ellipse cx="200" cy="210" rx="130" ry="70" fill="#fff" stroke="#2B2B3A" stroke-width="8"/><circle cx="130" cy="170" r="58" fill="#fff" stroke="#2B2B3A" stroke-width="8"/><path d="M85 130q-6-30 18-34q4-24 28-14q16-20 32 4z" fill="#FF5A4E" stroke="#2B2B3A" stroke-width="6"/><path d="M100 160h24M140 160h24" stroke="#2B2B3A" stroke-width="7" stroke-linecap="round"/><path d="M118 178h28l-14 16z" fill="#FFB020" stroke="#2B2B3A" stroke-width="5"/></svg>');
 function setImg(el,src){el.onerror=()=>{el.onerror=null;el.src=FALLBACK};el.src=src||FALLBACK}
 document.querySelectorAll('[data-img]').forEach(el=>setImg(el,IMG[el.dataset.img]));
+
+const PATH=[
+  ['一、上手','裝好 Claude、會問問題、會挑模型、資料不亂放',[
+    ['Claude 到底能幫你做什麼','一個 App 能聊天、做文件、做簡報、跑長任務'],
+    ['手機、網頁、桌面版要裝哪個','三種用法差在哪，Mac／Windows 安裝'],
+    ['好問題和爛問題差在哪','講清楚背景、目標、要的格式'],
+    ['模型怎麼挑','Opus、Sonnet、Haiku、Fable 各適合什麼事'],
+    ['專案和單一對話怎麼分','資料放哪、什麼時候該開新對話、不浪費額度'],
+    ['讓它記得你是誰','記憶與個人偏好設定']]],
+  ['二、交差','文件、簡報、報告直接交給 Claude 做',[
+    ['一句話生出文件、簡報、試算表','直接拿成品，不用自己排版'],
+    ['丟檔案給它讀','PDF、Word、Excel 整理與改寫'],
+    ['接上 Gmail、日曆、雲端硬碟','讓它直接看你的信和行程'],
+    ['叫它上網查資料寫報告','研究、比較、附來源'],
+    ['排程任務','每天早上自動交一份報告']]],
+  ['三、AI 員工','用 Claude Code 讓 AI 動手做事，重複的工作做成 skill',[
+    ['什麼是 Agent','從「回答問題」變成「動手做事」'],
+    ['Claude Code 不只寫程式','整理檔案、批次改名、做報表也行'],
+    ['桌面版切到 Code 跑起來','選資料夾、給權限、第一個任務'],
+    ['Skill 是什麼','同一件事交代三次，就做成 skill'],
+    ['案例：打一句話就拿到廣告日報','一個 skill 從無到有'],
+    ['寫說明檔訓練你的 AI 員工','讓它越用越懂你的規矩']]],
+  ['四、做系統','自己做出報名或請款小系統，免費放上網',[
+    ['做系統的第一步是寫需求','先想清楚誰用、做什麼，再開口'],
+    ['實戰：Google 表單變成報名系統','Google 試算表當資料庫，附簡易版範本'],
+    ['免費放上網','GitHub Pages 發布，手機也能開'],
+    ['實戰：請款與對帳系統','表單送出、自動提醒、對帳'],
+    ['常見卡關與省額度習慣','錯誤怎麼丟回去問、對話太長怎麼辦']]]
+];
+{let n=0;
+$('#pathList').innerHTML=PATH.map(([st,goal,ls],i)=>`<section class="stg" data-st="${i}"><header><h3>${esc(st)}</h3><p>學完：${esc(goal)}</p></header>${ls.map(([t,d])=>{n++;const free=i===0;return `<div class="step"><span class="no">STEP ${n}</span><div><b>${esc(t)}</b><small>${esc(d)}</small></div><span class="bd ${free?'f':'m'}">${free?'免費':'學院會員'}</span></div>`}).join('')}</section>`).join('');
+const chips=$('#stageChips');chips.innerHTML='<button class="chip" type="button" data-s="" aria-pressed="true">全部 22 堂</button>'+PATH.map((p,i)=>`<button class="chip" type="button" data-s="${i}" aria-pressed="false">${esc(p[0])}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#pathList .stg').forEach(g=>g.hidden=b.dataset.s!==''&&g.dataset.st!==b.dataset.s)});}
 
 async function api(action,data){
   if(!API_URL){await new Promise(r=>setTimeout(r,400));return demo(action,data)}
