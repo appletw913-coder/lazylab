@@ -29,6 +29,9 @@ h1,h2,h3{font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
 ol{padding-left:1.3em;margin:12px 0 0}ol li{margin:4px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 17px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(255,91,69,.30);transition:transform .15s}
 .btn:active{transform:translateY(1px)}
+.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 8px 20px rgba(230,170,30,.28)}
+.quick{display:flex;flex-direction:column;gap:12px;margin:22px auto 0;max-width:360px}
+html{scroll-behavior:smooth}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
@@ -54,22 +57,15 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:32px 0 48px}
     <span class="eyebrow">🎁 留言「會議」的禮物</span>
     <h1>會議紀錄小幫手</h1>
     <p class="lead">開完會，把逐字稿丟給 AI，決議、待辦、負責人、期限一次整理好，連 LINE 群組版都幫你排好。</p>
+    <div class="quick">
+      <a class="btn" href="#m2">📋 手機用：複製咒語</a>
+      <a class="btn yel" href="#m1">⬇ 電腦用：下載技能檔</a>
+    </div>
+    <p class="note">兩個都免費。用手機的話，選「複製咒語」最快。</p>
   </section>
 
-  <section class="card">
-    <h2><span class="tag">方法一</span>裝進 Claude，之後一句話就會</h2>
-    <ol>
-      <li>下載下面的技能檔。</li>
-      <li>用電腦打開 Claude，到「設定」裡找到「技能（Skills）」。</li>
-      <li>上傳這個檔案，確認它是開啟狀態。</li>
-      <li>開完會貼上逐字稿，說「幫我整理會議紀錄」。</li>
-    </ol>
-    <div class="row"><a class="btn" href="meeting-minutes.skill" download="會議紀錄小幫手.skill">⬇ 下載技能檔</a></div>
-    <p class="note">技能功能要看你的 Claude 方案和設定是否開放；找不到的話，用方法二一樣能用。</p>
-  </section>
-
-  <section class="card">
-    <h2><span class="tag b">方法二</span>任何 AI 都能用的咒語</h2>
+  <section class="card" id="m2">
+    <h2><span class="tag b">方法一</span>手機也能用：複製咒語</h2>
     <p class="note" style="margin-top:6px">ChatGPT、Gemini、Claude 都可以：複製整段，貼到對話框，最後面接上你的逐字稿。</p>
 <pre id="prompt">你是我的會議紀錄助理。請把下面的會議逐字稿整理成會議紀錄：
 
@@ -85,6 +81,18 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:32px 0 48px}
 逐字稿如下：
 （貼上你的逐字稿）</pre>
     <div class="row"><button class="btn ghost" id="copy" type="button">📋 複製咒語</button><span class="ok" id="ok">已複製！</span></div>
+  </section>
+
+  <section class="card" id="m1">
+    <h2><span class="tag">方法二</span>電腦版 Claude：裝成技能，之後一句話就會</h2>
+    <ol>
+      <li>下載下面的技能檔。</li>
+      <li>用電腦打開 Claude，到「設定」裡找到「技能（Skills）」。</li>
+      <li>上傳這個檔案，確認它是開啟狀態。</li>
+      <li>開完會貼上逐字稿，說「幫我整理會議紀錄」。</li>
+    </ol>
+    <div class="row"><a class="btn" href="meeting-minutes.skill" download="會議紀錄小幫手.skill">⬇ 下載技能檔</a></div>
+    <p class="note">技能功能要看你的 Claude 方案和設定是否開放；找不到的話，用上面的咒語一樣能用。</p>
   </section>
 
   <section class="card hire">
