@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簡報 10 分鐘小幫手｜AI 偷懶研究所</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="給大綱，AI 直接做好整份簡報：一個 Claude 技能檔，加一段任何 AI 都能用的咒語。">
+<meta property="og:title" content="簡報 10 分鐘小幫手｜AI 偷懶研究所送你的">
+<meta property="og:image" content="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/aa3dcdd8-3259-429d-985c-39affa1d6e4b.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF8EE;--card:#FFFFFF;--ink:#26232B;--soft:#6F6A75;--red:#FF5B45;--yel:#FFD45C;--sky:#DCEEFF;--mint:#DDF5EA;--line:#F0E6D8;--sh:0 10px 30px rgba(80,50,20,.10),0 2px 6px rgba(80,50,20,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;font-weight:900;max-width:720px;margin:0 auto}
+.top a{color:var(--ink);text-decoration:none}
+.hero{padding:20px 0 8px;text-align:center}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--red);background:#FFE9E4;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,7vw,44px)}
+.lead{color:var(--soft);font-size:17px;margin:12px auto 0;max-width:30em}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:var(--sh);margin-top:20px}
+.card h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.tag{flex:none;white-space:nowrap;font-size:13px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--yel)}
+.tag.b{background:var(--sky)}
+ol{padding-left:1.3em;margin:12px 0 0}ol li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 17px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(255,91,69,.30);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 8px 20px rgba(230,170,30,.28)}
+.quick{display:flex;flex-direction:column;gap:12px;margin:22px auto 0;max-width:360px}
+html{scroll-behavior:smooth}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+pre{white-space:pre-wrap;background:#FFFCF7;border:1.5px solid var(--line);border-radius:18px;padding:16px;font:14px/1.7 "Noto Sans TC",monospace;margin:14px 0 0;max-height:320px;overflow:auto}
+.ok{display:none;font-weight:700;color:#1C9A63;margin-left:4px;align-self:center}
+.hire{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;background:linear-gradient(180deg,#FFF1C9,#FFFFFF)}
+.hire img{width:120px;height:120px;border-radius:24px;object-fit:cover;background:var(--sky)}
+.hire ul{list-style:none;padding:0;margin:10px 0 0}
+.hire li{padding-left:26px;position:relative;font-weight:500}
+.hire li::before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--mint);color:#1C9A63;font-size:12px;font-weight:900;display:grid;place-items:center}
+.price{font-weight:900;color:var(--red)}
+@media(max-width:520px){.hire{grid-template-columns:1fr}.hire img{width:96px;height:96px}}
+.warn{background:#FFF;border:1.5px dashed var(--line);border-radius:20px;padding:14px 18px;margin-top:20px;font-size:15px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:32px 0 48px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="top"><a href="../">🐔 AI 偷懶研究所</a></div>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">🎁 留言「簡報」的禮物</span>
+    <h1>簡報 10 分鐘小幫手</h1>
+    <p class="lead">把大綱或舊文件丟給 AI，它先問清楚要給誰看、幾頁、什麼風格，再做出一份能下載、能自己改的 PowerPoint。</p>
+    <div class="quick">
+      <a class="btn" href="#m2">📋 手機用：複製咒語</a>
+      <a class="btn yel" href="#m1">⬇ 電腦用：下載技能檔</a>
+    </div>
+    <p class="note">兩個都免費。用手機的話，選「複製咒語」最快。</p>
+  </section>
+
+  <section class="card" id="m2">
+    <h2><span class="tag b">方法一</span>手機也能用：複製咒語</h2>
+    <p class="note" style="margin-top:6px">ChatGPT、Gemini、Claude 都可以：先貼上或上傳你的大綱、舊文件，再貼上整段咒語，把括號裡的字換成你的狀況。</p>
+<pre id="prompt">你是我的簡報助理。我上面給你的是這次報告的大綱／資料，請幫我做成一份簡報。
+
+報告對象：（例如：老闆、客戶、全公司）
+報告時間：（例如：10 分鐘，大約 10 頁）
+希望對方聽完：（例如：核准預算、了解進度）
+風格：（例如：簡潔商務風，深藍色＋黃色）
+
+請這樣做：
+1. 📝 先給我每一頁的大綱表格：頁碼、標題、重點、建議畫面，等我說 OK 再做。
+2. 🎯 每頁標題直接寫結論，一頁最多 3 點、每點 20 字內。
+3. 📊 有數字就用圖表，最後一頁放結論和下一步。
+4. 🗣 每頁附 30 秒的講者備忘稿。
+5. ⚠️ 最後列出「請人工核對」：所有數字、日期、人名在哪一頁。
+
+規則：只用我給的資料，不要自己編數字或案例；缺資料就在頁面標「【待補】」；用繁體中文。
+
+（想要檔案的話，加這句）請直接做成可以下載的 PowerPoint（.pptx）檔，文字都要可以編輯。</pre>
+    <div class="row"><button class="btn ghost" id="copy" type="button">📋 複製咒語</button><span class="ok" id="ok">已複製！</span></div>
+  </section>
+
+  <section class="card" id="m1">
+    <h2><span class="tag">方法二</span>電腦版 Claude：裝成技能，之後一句話就會</h2>
+    <ol>
+      <li>下載下面的技能檔。</li>
+      <li>用電腦打開 Claude，從側邊欄的「外掛（Plugins）」或「自訂（Customize）→ 技能（Skills）」進去。</li>
+      <li>按「新增」，選「上傳」，把這個檔案放上去。如果它說只收 ZIP，把檔名最後的 .skill 改成 .zip 再傳。</li>
+      <li>之後丟大綱、說「幫我做簡報」就可以了。</li>
+    </ol>
+    <div class="row"><a class="btn" href="slides.skill" download="slides.skill">⬇ 下載技能檔</a></div>
+    <p class="note">要先在 Claude 的「設定 → 功能（Capabilities）」打開建立檔案的開關；公司帳號可能要請管理員開。找不到的話，用上面的咒語一樣能用。</p>
+  </section>
+
+  <section class="card hire">
+    <img src="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/aa3dcdd8-3259-429d-985c-39affa1d6e4b.jpeg" alt="躺平雞">
+    <div>
+      <h2>簡報搞定了，其他雜事也想躺？</h2>
+      <p class="note" style="margin-top:4px">AI 偷懶研究所・AI 員工</p>
+      <ul>
+        <li>記帳、客服、排行程都有人接手</li>
+        <li>手機打開就能用</li>
+        <li>每週更多偷懶技巧</li>
+      </ul>
+      <div class="row"><a class="btn" href="../#systems">看更多 AI 員工</a></div>
+    </div>
+  </section>
+
+  <div class="warn">⚠️ 小提醒：AI 可能寫錯數字或自己補內容，上台前一定對照原始資料；公司機密、客戶個資，上傳前先確認公司規定。</div>
+</main>
+
+<footer>躺平雞：能躺就不要站。<br>追蹤 IG <b>@ai.lazylab</b>，每週更多偷懶技巧</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t=document.getElementById('prompt').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){
+    const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));
+    const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+  }
+  const ok=document.getElementById('ok');ok.style.display='inline';setTimeout(()=>ok.style.display='none',2000);
+});
+</script>
+</body>
+</html>
