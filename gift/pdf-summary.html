@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>長文件摘要小幫手｜AI 偷懶研究所</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="50 頁 PDF 三分鐘看完：一個 Claude 技能檔，加一段任何 AI 都能用的文件摘要咒語。">
+<meta property="og:title" content="長文件摘要小幫手｜AI 偷懶研究所送你的">
+<meta property="og:image" content="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/d12b0e79-9201-4f03-b24a-06ce9dd61fe1.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF8EE;--card:#FFFFFF;--ink:#26232B;--soft:#6F6A75;--red:#FF5B45;--yel:#FFD45C;--sky:#DCEEFF;--mint:#DDF5EA;--line:#F0E6D8;--sh:0 10px 30px rgba(80,50,20,.10),0 2px 6px rgba(80,50,20,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;font-weight:900;max-width:720px;margin:0 auto}
+.top a{color:var(--ink);text-decoration:none}
+.hero{padding:20px 0 8px;text-align:center}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--red);background:#FFE9E4;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,7vw,44px)}
+.lead{color:var(--soft);font-size:17px;margin:12px auto 0;max-width:30em}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:var(--sh);margin-top:20px}
+.card h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.tag{flex:none;white-space:nowrap;font-size:13px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--yel)}
+.tag.b{background:var(--sky)}
+ol{padding-left:1.3em;margin:12px 0 0}ol li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 17px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(255,91,69,.30);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 8px 20px rgba(230,170,30,.28)}
+.quick{display:flex;flex-direction:column;gap:12px;margin:22px auto 0;max-width:360px}
+html{scroll-behavior:smooth}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+pre{white-space:pre-wrap;background:#FFFCF7;border:1.5px solid var(--line);border-radius:18px;padding:16px;font:14px/1.7 "Noto Sans TC",monospace;margin:14px 0 0;max-height:320px;overflow:auto}
+.ok{display:none;font-weight:700;color:#1C9A63;margin-left:4px;align-self:center}
+.hire{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;background:linear-gradient(180deg,#FFF1C9,#FFFFFF)}
+.hire img{width:120px;height:120px;border-radius:24px;object-fit:cover;background:var(--sky)}
+.hire ul{list-style:none;padding:0;margin:10px 0 0}
+.hire li{padding-left:26px;position:relative;font-weight:500}
+.hire li::before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--mint);color:#1C9A63;font-size:12px;font-weight:900;display:grid;place-items:center}
+.price{font-weight:900;color:var(--red)}
+@media(max-width:520px){.hire{grid-template-columns:1fr}.hire img{width:96px;height:96px}}
+.warn{background:#FFF;border:1.5px dashed var(--line);border-radius:20px;padding:14px 18px;margin-top:20px;font-size:15px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:32px 0 48px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="top"><a href="../">🐔 AI 偷懶研究所</a></div>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">🎁 留言「摘要」的禮物</span>
+    <h1>長文件摘要小幫手</h1>
+    <p class="lead">長官丟來 50 頁？把 PDF 丟給 AI：三個重點、要做的事、要注意的地方一次整理好，每一點都標頁碼，回原文對照最安心。</p>
+    <div class="quick">
+      <a class="btn" href="#m2">📋 手機用：複製咒語</a>
+      <a class="btn yel" href="#m1">⬇ 電腦用：下載技能檔</a>
+    </div>
+    <p class="note">兩個都免費。用手機的話，選「複製咒語」最快。</p>
+  </section>
+
+  <section class="card" id="m2">
+    <h2><span class="tag b">方法一</span>手機也能用：複製咒語</h2>
+    <p class="note" style="margin-top:6px">ChatGPT、Gemini、Claude 都可以：先上傳 PDF，再複製整段貼到對話框，把括號裡的字換成你的狀況。</p>
+<pre id="prompt">你是我的文件助理，幫我看懂我上傳的這份文件。
+
+我是：（例如：行政承辦人）
+我要拿它來：（例如：明天開會要討論）
+
+請照這個格式回答，用繁體中文、短句：
+1. 📄 一句話說這份文件在講什麼（30 字內）。
+2. ⭐ 三個重點，每點後面標（第幾頁）。
+3. ✅ 我要做的事：做什麼｜期限｜誰負責｜頁碼，列成表格。
+4. ⚠️ 要注意的地方：罰則、例外、對我們不利或寫得模糊的條文，附頁碼。
+5. ❓ 開會時可以問的 3 個問題。
+
+規則：
+- 只寫文件裡有的；文件沒提到就寫「文件沒提到」，不要自己補。
+- 金額、日期、期限、數字照原文抄，不要改寫。
+- 找不到頁碼就寫「頁碼不確定」，不要編。
+- 我之後問「這段寫在第幾頁」，請回答頁碼並引用原文那一兩句。</pre>
+    <div class="row"><button class="btn ghost" id="copy" type="button">📋 複製咒語</button><span class="ok" id="ok">已複製！</span></div>
+  </section>
+
+  <section class="card" id="m1">
+    <h2><span class="tag">方法二</span>電腦版 Claude：裝成技能，之後一句話就會</h2>
+    <ol>
+      <li>下載下面的技能檔。</li>
+      <li>用電腦打開 Claude，從側邊欄的「外掛（Plugins）」或「自訂（Customize）→ 技能（Skills）」進去，按「新增」，選「上傳」，把這個檔案放上去。如果它說只收 ZIP，把檔名最後的 .skill 改成 .zip 再傳。</li>
+      <li>之後上傳 PDF，說「幫我看重點」就會照格式整理，還會標頁碼；再追問「這段寫在第幾頁？」就好。</li>
+    </ol>
+    <div class="row"><a class="btn" href="pdf-summary.skill" download="pdf-summary.skill">⬇ 下載技能檔</a></div>
+    <p class="note">要先在 Claude 的「設定 → 功能（Capabilities）」打開建立檔案的開關；公司帳號可能要請管理員開。找不到的話，用上面的咒語一樣能用。</p>
+  </section>
+
+  <section class="card hire">
+    <img src="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/d12b0e79-9201-4f03-b24a-06ce9dd61fe1.jpeg" alt="海狸歸歸，文件管理員">
+    <div>
+      <h2>文件找不到？<br>交給歸歸來歸檔</h2>
+      <p class="note" style="margin-top:4px">海狸歸歸・文件管理員　<span class="price">月薪 $88</span></p>
+      <ul>
+        <li>拍照自動辨識文字</li>
+        <li>依類別自動命名歸檔</li>
+        <li>打關鍵字秒找到</li>
+      </ul>
+      <div class="row"><a class="btn" href="../?k=%E6%AD%B8%E6%AA%94#sys-file">看歸歸怎麼上班</a></div>
+    </div>
+  </section>
+
+  <div class="warn">⚠️ 小提醒：機密、個資或公司內部文件，先確認公司規定允許再上傳；AI 的摘要可能漏看或看錯，重要決定前一定照頁碼回原文核對。超過 100 頁的 PDF，Claude 可能只讀文字、看不到圖表。</div>
+</main>
+
+<footer>躺平雞：能躺就不要站。<br>追蹤 IG <b>@ai.lazylab</b>，每週更多偷懶技巧</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t=document.getElementById('prompt').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){
+    const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));
+    const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+  }
+  const ok=document.getElementById('ok');ok.style.display='inline';setTimeout(()=>ok.style.display='none',2000);
+});
+</script>
+</body>
+</html>
