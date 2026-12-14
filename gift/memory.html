@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 記憶設定咒語｜AI 偷懶研究所</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="讓 AI 記得你是誰：打開記憶功能三步驟，加一段「請記住」自我介紹咒語。">
+<meta property="og:title" content="AI 記憶設定咒語｜AI 偷懶研究所送你的">
+<meta property="og:image" content="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/aa3dcdd8-3259-429d-985c-39affa1d6e4b.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF8EE;--card:#FFFFFF;--ink:#26232B;--soft:#6F6A75;--red:#FF5B45;--yel:#FFD45C;--sky:#DCEEFF;--mint:#DDF5EA;--line:#F0E6D8;--sh:0 10px 30px rgba(80,50,20,.10),0 2px 6px rgba(80,50,20,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;font-weight:900;max-width:720px;margin:0 auto}
+.top a{color:var(--ink);text-decoration:none}
+.hero{padding:20px 0 8px;text-align:center}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--red);background:#FFE9E4;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,7vw,44px)}
+.lead{color:var(--soft);font-size:17px;margin:12px auto 0;max-width:30em}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:var(--sh);margin-top:20px}
+.card h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.tag{flex:none;white-space:nowrap;font-size:13px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--yel)}
+.tag.b{background:var(--sky)}
+ol{padding-left:1.3em;margin:12px 0 0}ol li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 17px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(255,91,69,.30);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 8px 20px rgba(230,170,30,.28)}
+.quick{display:flex;flex-direction:column;gap:12px;margin:22px auto 0;max-width:360px}
+html{scroll-behavior:smooth}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+pre{white-space:pre-wrap;background:#FFFCF7;border:1.5px solid var(--line);border-radius:18px;padding:16px;font:14px/1.7 "Noto Sans TC",monospace;margin:14px 0 0;max-height:320px;overflow:auto}
+.ok{display:none;font-weight:700;color:#1C9A63;margin-left:4px;align-self:center}
+.hire{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;background:linear-gradient(180deg,#FFF1C9,#FFFFFF)}
+.hire img{width:120px;height:120px;border-radius:24px;object-fit:cover;background:var(--sky)}
+.hire ul{list-style:none;padding:0;margin:10px 0 0}
+.hire li{padding-left:26px;position:relative;font-weight:500}
+.hire li::before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--mint);color:#1C9A63;font-size:12px;font-weight:900;display:grid;place-items:center}
+.price{font-weight:900;color:var(--red)}
+@media(max-width:520px){.hire{grid-template-columns:1fr}.hire img{width:96px;height:96px}}
+.warn{background:#FFF;border:1.5px dashed var(--line);border-radius:20px;padding:14px 18px;margin-top:20px;font-size:15px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:32px 0 48px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="top"><a href="../">🐔 AI 偷懶研究所</a></div>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">🎁 留言「記憶」的禮物</span>
+    <h1>AI 記憶設定咒語</h1>
+    <p class="lead">每次開新對話都要重新自我介紹？把記憶功能打開，再用一段咒語告訴 AI 你是誰、喜歡什麼格式，之後它一開口就照你的習慣來。</p>
+    <div class="quick">
+      <a class="btn" href="#steps">👣 先看三步驟</a>
+      <a class="btn yel" href="#spell">📋 複製自我介紹咒語</a>
+    </div>
+    <p class="note">Claude、ChatGPT 都適用。手機、電腦都能用。</p>
+  </section>
+
+  <section class="card" id="steps">
+    <h2><span class="tag">三步驟</span>讓 AI 記得你是誰</h2>
+    <ol>
+      <li><b>打開記憶：</b><br>Claude：設定 →「Your Claude」（舊版介面是「記憶」）→ 打開「Generate memory from chats（從對話產生記憶）」。<br>ChatGPT：設定 →「個人化」→「記憶」，打開「參考已儲存的記憶」。</li>
+      <li><b>跟它說「請記住」：</b>把下面的咒語填好，貼進一個新對話送出。之後開新對話，它就會帶著這些設定回答你。</li>
+      <li><b>隨時檢查：</b>記錯的直接說「幫我把○○改成××」；不想留的說「請忘掉○○」。也可以到設定裡的記憶清單自己看、自己刪。</li>
+    </ol>
+    <p class="note">公司帳號（Team／Enterprise）的記憶功能由管理員決定開不開。介面名稱可能隨版本更新略有不同，找「記憶／Memory」就對了。</p>
+  </section>
+
+  <section class="card" id="spell">
+    <h2><span class="tag b">咒語</span>貼進新對話，一次講清楚你是誰</h2>
+    <p class="note" style="margin-top:6px">把括號裡的字換成你的狀況，用不到的行直接刪掉。</p>
+<pre id="prompt">請記住以下關於我的事，之後的對話都照這些來：
+1. 我的工作：（例如：中小企業行銷企劃，負責 IG 和活動）
+2. 我常請你幫忙的事：（例如：寫貼文、整理會議紀錄、做報告大綱）
+3. 回答格式：用台灣常用的繁體中文，先講結論，再用條列整理，不要太長。
+4. 語氣：（例如：口語、親切，不要太官腔）
+5. 我不喜歡：（例如：一堆英文術語、沒有根據的數字）
+6. 不確定的事請直接說不確定，不要自己編。
+記好之後，用三行告訴我你記了什麼。</pre>
+    <div class="row"><button class="btn ghost" id="copy" type="button">📋 複製咒語</button><span class="ok" id="ok">已複製！</span></div>
+    <p class="note">之後想檢查，就問它：「你現在記得我哪些事？」想刪掉，就說：「請忘掉我的（某件事）」。</p>
+  </section>
+
+  <section class="card hire">
+    <img src="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/aa3dcdd8-3259-429d-985c-39affa1d6e4b.jpeg" alt="躺平雞">
+    <div>
+      <h2>AI 記得你了，雜事也想交出去？</h2>
+      <p class="note" style="margin-top:4px">AI 偷懶研究所・AI 員工</p>
+      <ul>
+        <li>記帳、客服、排行程都有人接手</li>
+        <li>手機打開就能用</li>
+        <li>每週更多偷懶技巧</li>
+      </ul>
+      <div class="row"><a class="btn" href="../#systems">看更多 AI 員工</a></div>
+    </div>
+  </section>
+
+  <div class="warn">⚠️ 小提醒：密碼、身分證字號、銀行帳號、客戶個資不要叫 AI 記；要聊敏感的事，Claude 用「無痕對話」、ChatGPT 用「臨時對話」，這些對話不會寫進記憶。</div>
+</main>
+
+<footer>躺平雞：能躺就不要站。<br>追蹤 IG <b>@ai.lazylab</b>，每週更多偷懶技巧</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t=document.getElementById('prompt').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){
+    const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));
+    const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+  }
+  const ok=document.getElementById('ok');ok.style.display='inline';setTimeout(()=>ok.style.display='none',2000);
+});
+</script>
+</body>
+</html>
