@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 排程任務咒語｜AI 偷懶研究所</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="睡醒報告已經好了：讓 Claude 每天固定時間自己做事的技能檔＋排程咒語。">
+<meta property="og:title" content="AI 排程任務咒語｜AI 偷懶研究所送你的">
+<meta property="og:image" content="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/8053c43b-55d2-4692-8fbb-4f64f1b4fb51.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF8EE;--card:#FFFFFF;--ink:#26232B;--soft:#6F6A75;--red:#FF5B45;--yel:#FFD45C;--sky:#DCEEFF;--mint:#DDF5EA;--line:#F0E6D8;--sh:0 10px 30px rgba(80,50,20,.10),0 2px 6px rgba(80,50,20,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;font-weight:900;max-width:720px;margin:0 auto}
+.top a{color:var(--ink);text-decoration:none}
+.hero{padding:20px 0 8px;text-align:center}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--red);background:#FFE9E4;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,7vw,44px)}
+.lead{color:var(--soft);font-size:17px;margin:12px auto 0;max-width:30em}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:var(--sh);margin-top:20px}
+.card h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.tag{flex:none;white-space:nowrap;font-size:13px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--yel)}
+.tag.b{background:var(--sky)}
+ol{padding-left:1.3em;margin:12px 0 0}ol li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 17px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(255,91,69,.30);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 8px 20px rgba(230,170,30,.28)}
+.quick{display:flex;flex-direction:column;gap:12px;margin:22px auto 0;max-width:360px}
+html{scroll-behavior:smooth}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+pre{white-space:pre-wrap;background:#FFFCF7;border:1.5px solid var(--line);border-radius:18px;padding:16px;font:14px/1.7 "Noto Sans TC",monospace;margin:14px 0 0;max-height:320px;overflow:auto}
+.ok{display:none;font-weight:700;color:#1C9A63;margin-left:4px;align-self:center}
+.hire{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;background:linear-gradient(180deg,#FFF1C9,#FFFFFF)}
+.hire img{width:120px;height:120px;border-radius:24px;object-fit:cover;background:var(--sky)}
+.hire ul{list-style:none;padding:0;margin:10px 0 0}
+.hire li{padding-left:26px;position:relative;font-weight:500}
+.hire li::before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--mint);color:#1C9A63;font-size:12px;font-weight:900;display:grid;place-items:center}
+.price{font-weight:900;color:var(--red)}
+@media(max-width:520px){.hire{grid-template-columns:1fr}.hire img{width:96px;height:96px}}
+.warn{background:#FFF;border:1.5px dashed var(--line);border-radius:20px;padding:14px 18px;margin-top:20px;font-size:15px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:32px 0 48px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="top"><a href="../">🐔 AI 偷懶研究所</a></div>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">🎁 留言「自動」的禮物</span>
+    <h1>AI 排程任務咒語</h1>
+    <p class="lead">每天早上都在做同一件事？把它交給 Claude 的排程任務：說好時間、交代清楚，時間到它自己做，你睡醒報告已經好了。</p>
+    <div class="quick">
+      <a class="btn yel" href="#m1">⬇ 電腦用：下載技能檔</a>
+      <a class="btn" href="#m2">📋 手機用：複製咒語</a>
+    </div>
+    <p class="note">兩個都免費。用手機的話，選「複製咒語」最快。</p>
+  </section>
+
+  <section class="card" id="m1">
+    <h2><span class="tag">方法一</span>電腦版 Claude：裝成技能，讓它幫你設計排程</h2>
+    <ol>
+      <li>下載下面的技能檔。</li>
+      <li>用電腦打開 Claude，到「自訂（Customize）→ 技能（Skills）」，按「新增」上傳這個檔案，再把開關打開。如果它說只收 ZIP，把檔名最後的 .skill 改成 .zip 再傳。</li>
+      <li>之後說「每天早上幫我整理產業新聞」，它會先問你幾題，再寫好排程用的任務指令，教你按下排程。</li>
+    </ol>
+    <div class="row"><a class="btn" href="auto-schedule.skill" download="auto-schedule.skill">⬇ 下載技能檔</a></div>
+    <p class="note">技能需要開啟程式碼執行功能。找不到技能選單的話，用下面的咒語一樣能用。</p>
+  </section>
+
+  <section class="card" id="m2">
+    <h2><span class="tag b">方法二</span>手機也能用：複製咒語</h2>
+    <ol>
+      <li>想好你每天、每週一直重複做的那件事。</li>
+      <li>複製下面這段，把括號換成你的內容，貼給 Claude。</li>
+      <li>確認它列出的名稱、頻率和指令沒問題，按下「排程」。之後每次結果都在左側「排程（Scheduled）」頁面。</li>
+    </ol>
+<pre id="prompt">幫我設一個排程任務。
+
+⏰ 頻率：（例如：平日早上 7:30）
+📋 要做的事：（例如：搜尋過去 24 小時的台灣餐飲業新聞）
+🧹 怎麼整理：挑最重要的 5 則，每則一句重點＋來源連結，最後給我一句今天可以注意的事。
+📝 格式：條列，每點不超過 40 字。沒有新消息就說「今天沒有新消息」，不要硬湊。
+🚫 不要做的事：不要寄信、不要刪改任何檔案；需要動手的步驟先問我。
+
+設定前先把任務名稱、頻率、完整指令列給我確認。</pre>
+    <div class="row"><button class="btn ghost" id="copy" type="button">📋 複製咒語</button><span class="ok" id="ok">已複製！</span></div>
+    <p class="note">排程可以選每小時、每天、平日、每週，或手動觸發。先手動跑一次，看結果滿意再讓它照時間跑。</p>
+  </section>
+
+  <section class="card hire">
+    <img src="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/8053c43b-55d2-4692-8fbb-4f64f1b4fb51.jpeg" alt="熊貓數數，營運長">
+    <div>
+      <h2>每週報表做半天？交給數數</h2>
+      <p class="note" style="margin-top:4px">熊貓數數・營運長　<span class="price">月薪 $188</span></p>
+      <ul>
+        <li>自動彙整各部門數據</li>
+        <li>每週一自動寄營運週報</li>
+        <li>數字異常主動提醒你</li>
+      </ul>
+      <div class="row"><a class="btn" href="../?k=%E5%A0%B1%E8%A1%A8#sys-ops">看數數怎麼上班</a></div>
+    </div>
+  </section>
+
+  <div class="warn">⚠️ 小提醒：排程任務會照時間自己跑。寄信、發文、刪改檔案這類動作，記得設成先問你；任務指令裡不要放密碼、帳號或客戶個資。</div>
+</main>
+
+<footer>躺平雞：能躺就不要站。<br>追蹤 IG <b>@ai.lazylab</b>，每週更多偷懶技巧</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t=document.getElementById('prompt').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){
+    const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));
+    const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+  }
+  const ok=document.getElementById('ok');ok.style.display='inline';setTimeout(()=>ok.style.display='none',2000);
+});
+</script>
+</body>
+</html>
