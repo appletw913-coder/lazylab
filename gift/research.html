@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 市調咒語｜AI 偷懶研究所</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="一下午的市調，AI 十分鐘：讓 Claude 上網查資料、交出附來源競品報告的技能檔＋咒語。">
+<meta property="og:title" content="AI 市調咒語｜AI 偷懶研究所送你的">
+<meta property="og:image" content="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/242bcf36-43fe-42ea-9772-82b18eeb9d90.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF8EE;--card:#FFFFFF;--ink:#26232B;--soft:#6F6A75;--red:#FF5B45;--yel:#FFD45C;--sky:#DCEEFF;--mint:#DDF5EA;--line:#F0E6D8;--sh:0 10px 30px rgba(80,50,20,.10),0 2px 6px rgba(80,50,20,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;font-weight:900;max-width:720px;margin:0 auto}
+.top a{color:var(--ink);text-decoration:none}
+.hero{padding:20px 0 8px;text-align:center}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--red);background:#FFE9E4;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,7vw,44px)}
+.lead{color:var(--soft);font-size:17px;margin:12px auto 0;max-width:30em}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:var(--sh);margin-top:20px}
+.card h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.tag{flex:none;white-space:nowrap;font-size:13px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--yel)}
+.tag.b{background:var(--sky)}
+ol{padding-left:1.3em;margin:12px 0 0}ol li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 17px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(255,91,69,.30);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 8px 20px rgba(230,170,30,.28)}
+.quick{display:flex;flex-direction:column;gap:12px;margin:22px auto 0;max-width:360px}
+html{scroll-behavior:smooth}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+pre{white-space:pre-wrap;background:#FFFCF7;border:1.5px solid var(--line);border-radius:18px;padding:16px;font:14px/1.7 "Noto Sans TC",monospace;margin:14px 0 0;max-height:320px;overflow:auto}
+.ok{display:none;font-weight:700;color:#1C9A63;margin-left:4px;align-self:center}
+.hire{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;background:linear-gradient(180deg,#FFF1C9,#FFFFFF)}
+.hire img{width:120px;height:120px;border-radius:24px;object-fit:cover;background:var(--sky)}
+.hire ul{list-style:none;padding:0;margin:10px 0 0}
+.hire li{padding-left:26px;position:relative;font-weight:500}
+.hire li::before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--mint);color:#1C9A63;font-size:12px;font-weight:900;display:grid;place-items:center}
+.price{font-weight:900;color:var(--red)}
+@media(max-width:520px){.hire{grid-template-columns:1fr}.hire img{width:96px;height:96px}}
+.warn{background:#FFF;border:1.5px dashed var(--line);border-radius:20px;padding:14px 18px;margin-top:20px;font-size:15px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:32px 0 48px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="top"><a href="../">🐔 AI 偷懶研究所</a></div>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">🎁 留言「市調」的禮物</span>
+    <h1>AI 市調咒語</h1>
+    <p class="lead">老闆叫你做競品分析？打開 Claude 的「研究（Research）」，把要比什麼講清楚，它會自己跑好幾輪搜尋，交出一份附來源的報告。</p>
+    <div class="quick">
+      <a class="btn yel" href="#m1">⬇ 電腦用：下載技能檔</a>
+      <a class="btn" href="#m2">📋 手機用：複製咒語</a>
+    </div>
+    <p class="note">兩個都免費。用手機的話，選「複製咒語」最快。</p>
+  </section>
+
+  <section class="card" id="m1">
+    <h2><span class="tag">方法一</span>電腦版 Claude：裝成技能，市調照流程跑</h2>
+    <ol>
+      <li>下載下面的技能檔。</li>
+      <li>用電腦打開 Claude，到「自訂（Customize）→ 技能（Skills）」，按「新增」上傳這個檔案，再把開關打開。如果它說只收 ZIP，把檔名最後的 .skill 改成 .zip 再傳。</li>
+      <li>之後說「幫我做手搖飲品牌的競品分析」，它會先問你要比哪幾家、比什麼、要什麼格式，再查資料、交出比較表和來源清單。</li>
+    </ol>
+    <div class="row"><a class="btn" href="research.skill" download="research.skill">⬇ 下載技能檔</a></div>
+    <p class="note">技能需要開啟程式碼執行功能。找不到技能選單的話，用下面的咒語一樣能用。</p>
+  </section>
+
+  <section class="card" id="m2">
+    <h2><span class="tag b">方法二</span>手機也能用：複製咒語</h2>
+    <ol>
+      <li>先開「網路搜尋」，再按對話框左下角的「＋」，選「研究（Research）」。手機找不到就先點「更多」。</li>
+      <li>複製下面這段，把括號換成你的內容，貼給 Claude。</li>
+      <li>報告出來後，點開重要數字的來源核對一次，再叫它整理成表格或簡報大綱。</li>
+    </ol>
+<pre id="prompt">幫我做一份競品分析。
+
+🎯 研究主題：（例如：台中的手搖飲品牌）
+🏢 要比哪幾家：（例如：A、B、C；不確定就先列 5 家給我挑）
+📊 比較項目：價格方案、主打產品、目標客群、優缺點、最近半年的新動作
+👀 報告給誰看：（例如：給老闆決定下一季要不要推新品）
+
+規則：
+1. 優先查官網和可信媒體，每個數字、價格都附來源連結。
+2. 查不到就寫「查無公開資料」，不要猜。
+3. 來源說法不同時兩個都列，註明哪個比較新。
+
+格式：
+先給三句話結論 → 比較表（一列一家）→ 各家 3–5 點重點 → 還不確定的地方 → 來源清單。</pre>
+    <div class="row"><button class="btn ghost" id="copy" type="button">📋 複製咒語</button><span class="ok" id="ok">已複製！</span></div>
+    <p class="note">研究會跑比較久、也比較耗用量。沒有研究功能的話，只開網路搜尋也能用這段咒語，只是查得比較少。</p>
+  </section>
+
+  <section class="card hire">
+    <img src="https://ai-thumbnails.s3.amazonaws.com/editor/eac34ea2-1555-441c-9d2f-0ae9303bcfb1/242bcf36-43fe-42ea-9772-82b18eeb9d90.jpeg" alt="章魚投投，廣告經理">
+    <div>
+      <h2>市調做完，廣告也要盯？交給投投</h2>
+      <p class="note" style="margin-top:4px">章魚投投・廣告經理　<span class="price">月薪 $188</span></p>
+      <ul>
+        <li>每天自動檢查廣告成效</li>
+        <li>沒效果的廣告提醒你關</li>
+        <li>每週成效報告＋建議，由你決定</li>
+      </ul>
+      <div class="row"><a class="btn" href="../?k=%E5%BB%A3%E5%91%8A#sys-ads">看投投怎麼上班</a></div>
+    </div>
+  </section>
+
+  <div class="warn">⚠️ 小提醒：研究功能需要付費方案，而且要先開網路搜尋。AI 查到的數字和價格可能過時或寫錯，重要的地方一定要點開來源核對；不要把公司機密或客戶個資丟進去搜尋。</div>
+</main>
+
+<footer>躺平雞：能躺就不要站。<br>追蹤 IG <b>@ai.lazylab</b>，每週更多偷懶技巧</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t=document.getElementById('prompt').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){
+    const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));
+    const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+  }
+  const ok=document.getElementById('ok');ok.style.display='inline';setTimeout(()=>ok.style.display='none',2000);
+});
+</script>
+</body>
+</html>
